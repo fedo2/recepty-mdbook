@@ -1,8 +1,12 @@
-name: Deploy mdBook to GitHub Pages
+name: Deploy mdBook to GitHub Pages (fast)
 
 on:
   push:
-    branches: [ "main" ]   # nebo jiná větev, ze které chceš nasazovat
+    branches: [ "main" ]
+    paths:
+      - "src/**"
+      - "book.toml"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -14,25 +18,24 @@ concurrency:
   group: "pages"
   cancel-in-progress: true
 
+env:
+  MDBOOK_VERSION: "0.4.40"   # případně změň na verzi, kterou chceš
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      # Nainstalujeme Rust toolchain pro cargo install mdbook
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      # stáhnout předkompilovaný mdBook (žádný Rust, žádný cargo)
+      - name: Download mdBook
+        run: |
+          curl -sSL https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz
+          ./mdbook --version
 
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install mdBook
-        run: cargo install mdbook --locked
-
-      - name: Build mdBook
-        run: mdbook build   # vytvoří ./book
+      - name: Build
+        run: ./mdbook build   # vytvoří ./book
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
