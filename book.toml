@@ -3,3 +3,7 @@ authors = ["Fedo"]
 language = "cs"
 src = "src"
 title = "Recepty"
+
+[output.html]
+site-url = "/recepty-mdbook/"
+default-theme = "rust"
