@@ -14,4 +14,4 @@ _29.9.2025, 2 porce_
 
 > 1. pomalu přiveďte k varu a vařte do měkka (15 minut)
 > 2. zvlášť usmažit cibulku a přidat k uvařené čočce
-> 3. okyselit octem (3 lžičky)
+> 3. na závěr okyselit octem (3 lžičky)
