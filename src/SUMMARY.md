@@ -1,3 +1,6 @@
 # Summary
 
-- [Chapter 1](./chapter_1.md)
+- [Čočka na kyselo](cocka.md)
+- [Guláš z hovězí kližky](gulas.md)
+- [Hermelínová pomazánka](hermelinova_pomazanka.md)
+- [Rajská polévka](rajska.md)
